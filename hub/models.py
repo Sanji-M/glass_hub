@@ -57,3 +57,8 @@ class Meta:
 
 def __str__(self):
     return f"{self.user.username} - {self.created_at:%Y-%m-%d}"
+
+class Message(models.Model):
+    user = models.ForeignKey(User,on_delete=models.CASCADE,related_name='messages')
+    content = models.TextField(max_length=500)
+    created_at = models.DateTimeField(auto_now_add=True)

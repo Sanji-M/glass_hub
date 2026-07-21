@@ -1,5 +1,6 @@
 from django import forms
-
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth.models import User
 class SignupForm(forms.Form):
     full_name = forms.CharField()
     password1 = forms.CharField(widget = forms.PasswordInput)
@@ -20,3 +21,8 @@ class SignupForm(forms.Form):
         return cleaned_data
     
     
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['first_name','last_name','username','email']
+        

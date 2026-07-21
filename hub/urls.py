@@ -17,6 +17,9 @@ urlpatterns = [
     path('memories/',views.memories,name='memories'),
     path('memories/create/',views.memory_create,name='memory-create'),
     path('memories/<int:id>/delete/',views.memory_delete,name='memory-delete'),
-    path('memories/<int:id>/colour/',views.memory_update_colour,name='memory-colour')
+    path('memories/<int:id>/colour/',views.memory_update_colour,name='memory-colour'),
+    path('lounge/',views.lounge,name = 'lounge'),
+    path('lounge/send/',views.lounge_send,name ='lounge-send'),
+    path('lounge/messages/', views.lounge_messages, name='lounge-messages'),
 
     ]

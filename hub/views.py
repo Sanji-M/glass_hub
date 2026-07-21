@@ -2,10 +2,13 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth import login
 from django.shortcuts import render,redirect
-from .forms import SignupForm
-from .models import Suggestion, TodoItem, Memory
+from .forms import SignupForm,ProfileForm
+from .models import Suggestion, TodoItem, Memory,Message
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
+from django.contrib import messages
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth import update_session_auth_hash
 
 # My views
 @login_required
@@ -143,3 +146,75 @@ def memory_update_colour(request,id):
         memories = list(own) + list(others)
 
         return render(request,'hub/_memory_card.html',{'memories':memories})
+
+
+@login_required
+def lounge(request):
+     messages =Message.objects.all().order_by('created_at')
+     context = {'messages':messages}
+     if request.htmx:
+          return render(request,'hub/_lounge_content.html',context)
+     return render(request,'hub/lounge.html',context)
+
+@login_required
+@require_POST
+def lounge_send(request):
+    message = request.POST.get('content')
+    messages = Message.objects.create(
+              content = message,
+              user = request.user
+          )
+    messages = Message.objects.all().order_by('created_at')
+    context = {'messages':messages}
+    return render(request,'hub/_lounge_messages.html',context)
+
+@login_required
+def lounge_messages(request):
+     messages = Message.objects.all().order_by('created_at')
+     return render(request, 'hub/_lounge_messages.html', {'messages': messages})
+
+@login_required
+def settings_view(request):
+     if request.method == "POST":
+          
+          form_type = request.POST.get('form_type')
+
+          if form_type == "profile":
+               profile_form = ProfileForm(request.POST,instance = request.user)
+               password_form = PasswordChangeForm(user = request.user)
+               if profile_form.is_valid():
+                    profile_form.save()
+                    messages.success(request,'Profile Updated.')
+
+          elif form_type == "password":
+               profile_form = ProfileForm(instance = request.user)
+               password_form = PasswordChangeForm(request.user, request.POST)
+               
+               if password_form.is_valid():
+                    password_form.save()
+                    update_session_auth_hash(request, password_form.user)
+                    messages.success(request,'Password Updated.')
+     else:
+
+        profile_form = ProfileForm(instance = request.user)
+        password_form = PasswordChangeForm(user = request.user)               
+            
+     context = {
+         'profile_form':profile_form,
+         'password_form':password_form
+         }
+     if request.htmx:
+          return render(request,'hub/_settings_content.html',context)
+     return render(request,'hub/settings.html',context)
+
+          
+          
+          
+               
+
+               
+
+               
+               
+          
+

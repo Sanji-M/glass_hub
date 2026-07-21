@@ -1,0 +1,16 @@
+{% if messages %}
+    {% for message in messages %}
+    <div class="lounge-message {% if message.user == request.user %}lounge-message--own{% endif %}">
+        <div class="lounge-bubble">
+            <span class="lounge-author">{{ message.user.first_name }}</span>
+            <p class="lounge-content">{{ message.content }}</p>
+            <span class="lounge-time">{{ message.created_at|date:"M d, H:i" }}</span>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="lounge-empty">
+        <i data-lucide="message-square"></i>
+        <p>No messages yet. Say something!</p>
+    </div>
+{% endif %}

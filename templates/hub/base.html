@@ -3,7 +3,7 @@
 <head>
     <title>{% block title %}GlassHub{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
     {% load static %}
@@ -67,6 +67,18 @@ document.body.addEventListener('htmx:configRequest', (event) => {
                 <i data-lucide="brain"></i>
                 <span class="link-label">Memories</span>
             </a>
+            
+            <a href="{% url 'lounge' %}"
+               hx-get="{% url 'lounge' %}"
+               hx-target="#content"
+               hx-swap="innerHTML"
+               hx-push-url="true"
+               class="sidebar-link">
+                <i data-lucide="message-square"></i>
+                <span class="link-label">Lounge</span>
+            </a>
+            
+            
 
             <a href="{% url 'settings' %}"
                hx-get="{% url 'settings' %}"

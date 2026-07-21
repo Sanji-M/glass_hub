@@ -1,1 +1,80 @@
-<h1>Settings Page</h1>
+<div class="settings-page">
+
+    <div class="settings-header">
+        <h1>Settings</h1>
+        <p>Manage your profile and account.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="settings-message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="settings-grid">
+
+        <!-- Profile Section -->
+        <div class="glass-card settings-card">
+            <div class="panel-header">
+                <h3>
+                    <i data-lucide="user" class="panel-icon"></i>
+                    Profile
+                </h3>
+            </div>
+
+            <form method="POST" action="{% url 'settings' %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="profile">
+
+                <div class="settings-fields">
+                    {% for field in profile_form %}
+                    <div class="form-group">
+                        <label class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="form-error">{{ field.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Profile
+                </button>
+            </form>
+        </div>
+
+        <!-- Password Section -->
+        <div class="glass-card settings-card">
+            <div class="panel-header">
+                <h3>
+                    <i data-lucide="lock" class="panel-icon"></i>
+                    Password
+                </h3>
+            </div>
+
+            <form method="POST" action="{% url 'settings' %}">
+                {% csrf_token %}
+                <input type="hidden" name="form_type" value="password">
+
+                <div class="settings-fields">
+                    {% for field in password_form %}
+                    <div class="form-group">
+                        <label class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="form-error">{{ field.errors.0 }}</span>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Change Password
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+</div>
