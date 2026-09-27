@@ -1,11 +1,13 @@
 from django import forms
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.models import User
+
+#SIGNUP FORM
 class SignupForm(forms.Form):
     full_name = forms.CharField()
+    email = forms.EmailField()
     password1 = forms.CharField(widget = forms.PasswordInput)
     password2 = forms.CharField(widget = forms.PasswordInput)
-
 
 #validation for the form
     def clean(self):

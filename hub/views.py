@@ -41,6 +41,7 @@ def signup_view(request):
         
         if form.is_valid():
             full_name = form.cleaned_data['full_name']
+            email_form = form.cleaned_data['email']
             password1 = form.cleaned_data['password1']
             
          
@@ -52,6 +53,7 @@ def signup_view(request):
 
             user = User.objects.create_user(
                 username=username,
+                email=email_form,
                 first_name=first_name,
                 last_name=last_name,
                 password=password1
