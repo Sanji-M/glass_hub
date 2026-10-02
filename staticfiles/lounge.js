@@ -32,12 +32,16 @@ form.addEventListener("submit", function(event) {
     input.value = "";
 });
 
-// Receive message from server and append to DOM
 socket.onmessage = function(event) {
     const data = JSON.parse(event.data);
+    console.log("author:", data.author, "| me:", currentUser);
 
     const messageElement = document.createElement('div');
     messageElement.classList.add('lounge-message');
+
+    if (data.author === currentUser) {
+        messageElement.classList.add('lounge-message--own');
+    }
 
     const bubble = document.createElement('div');
     bubble.classList.add('lounge-bubble');
@@ -60,6 +64,5 @@ socket.onmessage = function(event) {
     messageElement.appendChild(bubble);
     messagesContainer.appendChild(messageElement);
 
-    // Scroll to latest message
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 };

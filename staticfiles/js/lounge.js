@@ -1,5 +1,6 @@
 // WebSocket connection
 const socket = new WebSocket("ws://" + window.location.host + "/ws/lounge/");
+const currentUser = document.getElementById('current-user').dataset.username;
 
 socket.onopen = function() {
     console.log("WebSocket connection open");
@@ -34,9 +35,13 @@ form.addEventListener("submit", function(event) {
 // Receive message from server and append to DOM
 socket.onmessage = function(event) {
     const data = JSON.parse(event.data);
+    console.log("author:", data.author, "| me:", currentUser);
 
     const messageElement = document.createElement('div');
     messageElement.classList.add('lounge-message');
+    if (data.author === currentUser) {
+        messageElement.classList.add('lounge-message--own');
+    }
 
     const bubble = document.createElement('div');
     bubble.classList.add('lounge-bubble');

@@ -132,7 +132,7 @@ CHANNEL_LAYERS = {
         "CONFIG":{
             "hosts": [
                 {
-                    "address":"redis://172.24.205.24:6379",
+                    "address":"redis://172.28.73.65:6379",
                     "socket_timeout":None,
                 }
             ],
